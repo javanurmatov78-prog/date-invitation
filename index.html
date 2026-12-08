@@ -84,12 +84,40 @@ function sayNo(){
  ];
  message.textContent=texts[Math.min(noCount++,texts.length-1)];
 }
-function confirmDate(){
- if(!date.value||!time.value){
-  result.textContent='Выбери дату и время ❤️';return;
+
+async function confirmDate(){
+ const selectedDate = document.getElementById("date").value;
+ const selectedTime = document.getElementById("time").value;
+ const selectedActivity = document.getElementById("activity").value;
+ const result = document.getElementById("result");
+
+ if(!selectedDate || !selectedTime){
+  result.textContent = "Выбери дату и время ❤️";
+  return;
  }
- result.textContent='Супер! Твой выбор сохранён на этой странице. ❤️';
+
+ result.textContent = "Отправляем твой выбор... 💌";
+
+ try {
+  const response = await fetch("/send", {
+   method: "POST",
+   headers: {"Content-Type": "application/json"},
+   body: JSON.stringify({
+    date: selectedDate,
+    time: selectedTime,
+    activity: selectedActivity
+   })
+  });
+
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "Ошибка отправки");
+  }
+
+  result.textContent = "Ура! Твой ответ отправлен! ❤️";
+ } catch(error) {
+  result.textContent = "Не получилось отправить ответ. Попробуй ещё раз.";
+ }
 }
-</script>
-</body>
-</html>
+
