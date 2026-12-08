@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моё приглашение ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ background:#dff5e9;font-family:Arial,sans-serif;color:#385c4b;
+}
+.card{
+ background:#fffdf8;border-radius:25px;padding:30px 22px;
+ width:100%;max-width:430px;text-align:center;
+ box-shadow:0 12px 35px #789b8640;
+}
+.cat{font-size:85px;margin:5px}
+h1{font-size:26px}
+p{line-height:1.5}
+button{
+ border:0;border-radius:13px;padding:13px 22px;
+ font-size:16px;cursor:pointer;margin:7px;
+}
+.yes{background:#82c9a2;color:white}
+.no{background:#f2e7e7;color:#795d5d}
+input,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #c8dfd0;border-radius:10px;
+ font-size:16px;background:white;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="cat">🐱💐</div>
+ <section id="first">
+  <h1>Пойдёшь со мной на свидание? ❤️</h1>
+  <p>Я приготовил для тебя маленькое приглашение...</p>
+  <button class="yes" onclick="showChoice()">Да! ❤️</button>
+  <button class="no" onclick="sayNo()">Нет 🙈</button>
+  <p id="message"></p>
+ </section>
+ <section id="choice" class="hidden">
+  <h1>Ура! 🥰</h1>
+  <p>Теперь выбери, как мы проведём этот вечер.</p>
+  <label>Дата свидания</label>
+  <input id="date" type="date">
+  <label>Время</label>
+  <input id="time" type="time">
+  <label>Наше свидание</label>
+  <select id="activity">
+   <option value="Ужин">🍽️ Ужин</option>
+   <option value="Прогулка в парке">🌳 Прогулка в парке</option>
+   <option value="Кино">🎬 Кино</option>
+   <option value="Шахматы">♟️ Шахматы</option>
+  </select>
+  <button class="yes" onclick="confirmDate()">Подтвердить ❤️</button>
+  <p id="result"></p>
+ </section>
+</div>
+<script>
+const today=new Date();
+const start=new Date(today.getTime()-today.getTimezoneOffset()*60000);
+const end=new Date(start);
+end.setDate(end.getDate()+6);
+const iso=d=>d.toISOString().slice(0,10);
+date.min=iso(start);
+date.max=iso(end);
+
+let noCount=0;
+function showChoice(){
+ first.classList.add('hidden');
+ choice.classList.remove('hidden');
+}
+function sayNo(){
+ const texts=[
+  'Может, всё-таки подумаешь? 🥺',
+  'Котик уже расстроился 😿',
+  'У него для тебя цветочек! 🌷'
+ ];
+ message.textContent=texts[Math.min(noCount++,texts.length-1)];
+}
+function confirmDate(){
+ if(!date.value||!time.value){
+  result.textContent='Выбери дату и время ❤️';return;
+ }
+ result.textContent='Супер! Твой выбор сохранён на этой странице. ❤️';
+}
+</script>
+</body>
+</html>
