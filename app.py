@@ -1,7 +1,7 @@
 
 import os
 import requests
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 
 app = Flask(__name__)
 
@@ -10,7 +10,7 @@ CHAT_ID = os.environ.get("CHAT_ID")
 
 @app.route("/")
 def home():
-    return "Date invitation server is running!"
+    return send_from_directory(".", "index.html")
 
 @app.route("/send", methods=["POST"])
 def send():
